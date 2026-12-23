@@ -1,0 +1,9 @@
+data
+legacy-java-fixed
+tests
+.env
+.env.*
+!.env.example
+.git
+node_modules
+*.log

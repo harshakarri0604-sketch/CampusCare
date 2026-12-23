@@ -1,0 +1,32 @@
+services:
+  campuscare:
+    build: .
+    container_name: campuscare
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATA_DIR: /app/data
+      APP_URL: ${APP_URL:-http://localhost:3000}
+      SECURE_COOKIES: ${SECURE_COOKIES:-false}
+      TRUST_PROXY: ${TRUST_PROXY:-false}
+      SEED_DEMO_DATA: ${SEED_DEMO_DATA:-false}
+      ALLOW_GUEST_REPORTS: ${ALLOW_GUEST_REPORTS:-true}
+      ALLOWED_EMAIL_DOMAINS: ${ALLOWED_EMAIL_DOMAINS:-}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      ADMIN_NAME: ${ADMIN_NAME:-Campus Administrator}
+      NOTIFICATION_WEBHOOK_URL: ${NOTIFICATION_WEBHOOK_URL:-}
+      SESSION_TTL_HOURS: ${SESSION_TTL_HOURS:-168}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-5}
+      SLA_CRITICAL_HOURS: ${SLA_CRITICAL_HOURS:-4}
+      SLA_HIGH_HOURS: ${SLA_HIGH_HOURS:-12}
+      SLA_MEDIUM_HOURS: ${SLA_MEDIUM_HOURS:-48}
+      SLA_LOW_HOURS: ${SLA_LOW_HOURS:-96}
+    volumes:
+      - campuscare_data:/app/data
+
+volumes:
+  campuscare_data:
